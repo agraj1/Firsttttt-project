@@ -9,11 +9,11 @@ const initialWorks = [
 ];
 const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...root.querySelectorAll(q)];
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
-let works=initialWorks.map(w=>({...w,price:6000,available:null}));
+const savedWorks=load('guruWorks',null);\nlet works=Array.isArray(savedWorks)?[...initialWorks.map(base=>({...base,...(savedWorks.find(item=>item.id===base.id)||{})})),...savedWorks.filter(item=>!initialWorks.some(base=>base.id===item.id))]:initialWorks;\nworks=works.map(w=>({...w,price:6000,available:null}));
 let cart=load('guruCart',[]), activeFilter='all', sortBy='price-low', priceFilter='all', availabilityFilter='all', purchasingEnabled=false;
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
 async function refreshInventory(){try{const response=await fetch('/api/works',{cache:'no-store'});if(!response.ok)throw new Error('Inventory is unavailable');const data=await response.json();for(const work of works)if(Object.prototype.hasOwnProperty.call(data.availability,work.id))work.available=data.availability[work.id];purchasingEnabled=data.purchasingEnabled===true}catch{purchasingEnabled=false}}
-function save(){localStorage.setItem('guruCart',JSON.stringify(cart))}
+function save(){try{localStorage.setItem('guruCart',JSON.stringify(cart));localStorage.setItem('guruWorks',JSON.stringify(works))}catch(error){console.warn('Browser storage is unavailable; paintings will still display for this visit.')}}
 save();
 function renderWorks(){
   let arr=works.filter(w=>(activeFilter==='all'||w.category===activeFilter)&&(availabilityFilter==='all'||(availabilityFilter==='available'?w.available===true:w.available===false))&&(priceFilter==='all'||(priceFilter==='under-20'?w.price<20000:priceFilter==='20-25'?w.price>=20000&&w.price<=25000:w.price>25000)));
