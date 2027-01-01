@@ -1,0 +1,21 @@
+.painting-page{min-height:calc(100vh - 57px);padding:24px 5vw 48px;display:flex;flex-direction:column;justify-content:center}
+.painting-back{align-self:flex-start;margin:0 0 20px;font:10px var(--mono);letter-spacing:.04em;text-decoration:none;color:#595a53}
+.painting-layout{width:min(1320px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);align-items:center;gap:clamp(28px,6vw,92px)}
+.painting-visual{height:min(72vh,780px);min-height:390px;margin:0;background:#e3e0d6;border:1px solid #b8b5aa;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;padding:20px}
+.painting-visual img{width:100%;height:100%;object-fit:contain;min-height:0;filter:saturate(.96)}
+.painting-visual figcaption{position:absolute;left:14px;bottom:12px;font:9px var(--mono);letter-spacing:.06em;color:#55554e;background:rgba(240,238,229,.8);padding:5px 7px}
+.painting-info{max-width:540px}
+.painting-info h1{font:700 clamp(38px,5.3vw,72px)/.98 var(--serif);letter-spacing:-.045em;margin:0 0 14px}
+.painting-price{font:24px var(--mono);margin:0 0 22px;color:var(--red)}
+.painting-description{font:17px/1.75 var(--serif);max-width:45ch;margin:0 0 26px;color:#363831}
+.painting-facts{margin:0 0 22px;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr}
+.painting-facts div{padding:13px 12px 13px 0;border-bottom:1px solid #c5c1b6}
+.painting-facts dt{font:9px var(--mono);letter-spacing:.08em;color:#65645c;margin:0 0 7px}
+.painting-facts dd{font:14px var(--sans);margin:0}
+.painting-shipping{font:12px/1.6 var(--sans);color:#54544d}
+.painting-contact{margin-top:8px;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.painting-info .form-foot{margin-top:16px}
+.painting-footer{padding:20px 5vw;border-top:1px solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.painting-footer nav{display:flex;gap:20px;font:9px var(--mono)}
+.painting-footer nav a{text-decoration:none}
+@media(max-width:760px){.painting-page{padding:18px 5vw 34px}.painting-layout{grid-template-columns:1fr;gap:24px}.painting-visual{height:54vh;min-height:300px}.painting-info{max-width:none}.painting-info h1{font-size:42px}.painting-description{font-size:16px}.painting-top .topnav{display:flex;font-size:9px}.painting-footer{align-items:flex-start;gap:16px;flex-direction:column}.painting-footer nav{gap:14px}}
