@@ -1,6 +1,9 @@
 
 const $=(q,root=document)=>root.querySelector(q), $$=(q,root=document)=>[...root.querySelectorAll(q)];
 const load=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const paintingPages={'red-pagoda':'painting-red-pagoda.html','old-town':'painting-old-town.html','blue-below':'painting-blue-below.html','after-the-rain':'painting-after-the-rain.html','golden-hour':'painting-golden-hour.html','blue-coast':'painting-blue-coast.html','red-sails':'painting-red-sails.html'};
+function paintingPage(id){return paintingPages[id]||'index.html#gallery'}
+
 const savedWorks=load('guruWorks',null);\nlet works=Array.isArray(savedWorks)?[...window.GURU_INITIAL_WORKS.map(base=>({...base,...(savedWorks.find(item=>item.id===base.id)||{})})),...savedWorks.filter(item=>!window.GURU_INITIAL_WORKS.some(base=>base.id===item.id))]:window.GURU_INITIAL_WORKS;\nworks=works.map(w=>({...w,price:6000,available:null}));
 let cart=load('guruCart',[]), activeFilter='all', sortBy='price-low', priceFilter='all', availabilityFilter='all', purchasingEnabled=false;
 const money=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -10,7 +13,7 @@ save();
 function renderWorks(){
   let arr=works.filter(w=>(activeFilter==='all'||w.category===activeFilter)&&(availabilityFilter==='all'||(availabilityFilter==='available'?w.available===true:w.available===false))&&(priceFilter==='all'||(priceFilter==='under-20'?w.price<20000:priceFilter==='20-25'?w.price>=20000&&w.price<=25000:w.price>25000)));
   if(sortBy==='price-low')arr.sort((a,b)=>a.price-b.price);if(sortBy==='price-high')arr.sort((a,b)=>b.price-a.price);
-  $('#artGrid').innerHTML=arr.map((w,i)=>'<a class="art-card" href="painting.html?id='+encodeURIComponent(w.id)+'" aria-label="Open painting '+esc(w.title)+'" style="animation-delay:'+i*55+'ms"><div class="art-image"><img src="'+artImageSrc(w.image)+'" alt="'+esc(w.title)+' — '+esc(w.description)+'" loading="lazy"><span class="art-tag '+(w.available===false?'sold':'')+'">'+String(i+1).padStart(2,'0')+' / '+(w.available===true?'AVAILABLE':w.available===false?'SOLD':'CHECK AVAILABILITY')+'</span><span class="view-chip">OPEN RECORD ↗</span></div><div class="art-meta"><span class="art-title">'+esc(w.title)+'</span><span class="art-price">'+money(w.price)+'</span><span class="art-subtitle">'+esc(w.medium)+' · '+esc(w.size)+'</span></div></a>').join('')||'<p class="form-foot">No paintings match those filters. Try another selection.</p>';
+  $('#artGrid').innerHTML=arr.map((w,i)=>'<a class="art-card" href="'+paintingPage(w.id)+'" aria-label="Open painting '+esc(w.title)+'" style="animation-delay:'+i*55+'ms"><div class="art-image"><img src="'+artImageSrc(w.image)+'" alt="'+esc(w.title)+' — '+esc(w.description)+'" loading="lazy"><span class="art-tag '+(w.available===false?'sold':'')+'">'+String(i+1).padStart(2,'0')+' / '+(w.available===true?'AVAILABLE':w.available===false?'SOLD':'CHECK AVAILABILITY')+'</span><span class="view-chip">OPEN RECORD ↗</span></div><div class="art-meta"><span class="art-title">'+esc(w.title)+'</span><span class="art-price">'+money(w.price)+'</span><span class="art-subtitle">'+esc(w.medium)+' · '+esc(w.size)+'</span></div></a>').join('')||'<p class="form-foot">No paintings match those filters. Try another selection.</p>';
 }
 function artImageSrc(image=''){return /^(data:|https?:|\/)/.test(image)?image:'public/artworks/'+encodeURIComponent(image)}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
