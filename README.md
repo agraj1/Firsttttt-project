@@ -1,4 +1,4 @@
-You’re right—I left in a reference to the local preview server. Here’s a more detailed, professional README 
+
 
 # Sketchy Guru — Artist Portfolio
 
